@@ -1,0 +1,170 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "description": "PyJPB rest-API Management Gateway",
+        "version": "1.02",
+        "title": "PyJPB rest-API Management Gateway",
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        }
+    },
+    "tags": [
+        {
+            "name": "PyJPB",
+            "description": ""
+        }
+    ],
+    "components": {
+        "securitySchemes": {
+            "BearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        },
+        "schemas": {
+            "PyJPB": {
+                "type": "object",
+                "properties": {
+                    "ts": {
+                        "type": "string",
+                        "description": "ISO format Timestamp for the event data",
+                        "example": "yyyy-MM-dd HH:mm:ss"
+                    },
+                    "mmsi": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "mmsi no."
+                    },
+                    "sog": {
+                        "type": "number",
+                        "format": "float",
+                        "description": "sog reading."
+                    },
+                    "cog": {
+                        "type": "number",
+                        "format": "float",
+                        "description": "cog reading."
+                    },
+                    "trueHeading": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Heading no."
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "format": "double",
+                        "description": "longitude position."
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "format": "double",
+                        "description": "latitude position."
+                    },
+                    "navStatus": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Navigation Status no."
+                    },
+                    "navStatusDesc": {
+                        "type": "string",
+                        "description": "Navigation Status Description."
+                    },
+                    "shipName": {
+                        "type": "string",
+                        "description": "Ship Name."
+                    },
+                    "shipType": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Type of the Ship."
+                    },
+                    "shipTypeDesc": {
+                        "type": "string",
+                        "description": "Description for Ship Type."
+                    },
+                    "vendor": {
+                        "type": "string",
+                        "description": "Vendor Name."
+                    },
+                    "model": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Model No."
+                    },
+                    "serial": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Serial No."
+                    },
+                    "callsign": {
+                        "type": "string",
+                        "description": "Call Sign No."
+                    },
+                    "to_bow": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "To Bow No."                        
+                    },
+                    "to_stern": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "To Stern No."                        
+                    },
+                    "to_port": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "To Port No."
+                    },
+                    "to_starboard": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "To Starboard No."                        
+                    },
+                    "class": {
+                        "type": "string",
+                        "description": "Class name."                        
+                    }
+
+                }
+            }
+        }
+    },
+    "paths": {
+        "/ptp/vessels/all/20nm": {
+            "get": {
+                "tags": [
+                    "api"
+                ],               
+                "summary": "PyJPB",
+                "security": [
+                    {
+                      "BearerAuth": []
+                    }
+                ],                 
+                "responses": {
+                    "200": {
+                        "description": "OK and return a Data Object.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PyJPB"
+                                }
+                            }
+                        }                        
+                    },
+                    "401": {
+                        "description": "Unauthorized!"
+                    },                     
+                    "404": {
+                        "description": "No data found!"
+                    },
+                    "500": {
+                        "description": "Internal server error."
+                    }                     
+                }               
+            }
+        }
+    }
+}

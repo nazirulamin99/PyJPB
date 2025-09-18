@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: py-jpb-restapi-linux
+  labels:
+    app: py-jpb-restapi-linux
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: py-jpb-restapi-linux
+  template:
+    metadata:
+      labels:
+        app: py-jpb-restapi-linux
+    spec:
+      containers:
+      - name: py-jpb-restapi-linux
+        image: azzulhisham/py-jpb-restapi-linux:v1.00
+        ports:
+        - containerPort: 3838
+        env:
+        - name: FLASK_ENV
+          value: "production"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: py-jpb-restapi-linux-service
+  labels:
+    app: py-jpb-restapi-linux
+
+spec:
+  selector:
+    app: py-jpb-restapi-linux
+  ports:
+  - name: http
+    protocol: TCP
+    port: 3838
+    targetPort: 3838
+  type: LoadBalancer
+
+
+
